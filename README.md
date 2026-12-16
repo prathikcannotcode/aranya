@@ -200,7 +200,7 @@ Each entry records when it was last checked; the newest were checked in November
 | `catalog/provisions.json` | The source-cited legal catalog |
 | `matters/{id}/` | Per-matter workspace: `matter.json`, `flags.jsonl`, `findings/`, `calc/`. Gitignored except the synthetic sample. |
 | `examples/` | Two synthetic matters with answer keys, run sheets and scored runs, and `score-check.mjs` |
-| `docs/` | [METHODOLOGY.md](docs/METHODOLOGY.md) and a [handoff brief](docs/handoff-rea-hea-note.md) for a short paper |
+| `docs/` | [METHODOLOGY.md](docs/METHODOLOGY.md) |
 
 ## FAQ
 

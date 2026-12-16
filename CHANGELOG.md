@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Guardrails
+- `write-guard` blocks a path whose name ends in a dot or space, or holds a colon. Windows drops the first two and reads `name:stream` as the file itself, so a new `findings/F-0001.json.` skipped its schema. nodal has had this since 0.1.3.
+- `layout.json` narrows `.github/**` to the issue and pull request templates, so an agent cannot rewrite the CI workflow that runs the validator and the tests.
+
+### Docs
+- The README no longer links the paper handoff brief, which was removed from `docs/`.
+
 ## 0.4.0 (2026-11-12)
 
 Guardrail fixes carried over from Vigil's 11 November review, answers to the calls the Morvali Creek run had to make on its own, a second blind fixture with its first score, and plugin packaging.
