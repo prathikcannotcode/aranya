@@ -50,10 +50,21 @@ test('layout matches data paths and rejects strays', () => {
 
 test('agents cannot write the guards that bind them', () => {
   const layout = loadLayout(repo);
-  for (const p of ['.claude/scripts/write-guard.mjs', '.claude/schemas/layout.json', '.claude/schemas/calc-result.schema.json', '.claude/settings.json', '.claude/settings.local.json', 'package.json']) { // package.json: `npm test` is pre-approved, so its scripts are a guard too
+  for (const p of ['.claude/scripts/write-guard.mjs', '.claude/schemas/layout.json', '.claude/schemas/calc-result.schema.json', '.claude/settings.json', '.claude/settings.local.json', 'package.json', '.github/workflows/ci.yml']) { // package.json: `npm test` is pre-approved, so its scripts are a guard too
     assert.equal(matchRule(layout, p), undefined, p);
   }
   assert.ok(matchRule(layout, '.claude/skills/env-catalog/SKILL.md'));
+  assert.ok(matchRule(layout, '.github/ISSUE_TEMPLATE/bug.yml'));
+});
+
+test('Windows path tricks cannot dodge a schema rule', () => {
+  const dir = workspace();
+  const guard = file_path => run('write-guard.mjs', { cwd: dir, input: { tool_name: 'Write', tool_input: { file_path, content: 'x' } } }).status;
+  assert.equal(guard('matters/m1/notes.md'), 0);
+  for (const p of ['matters/m1/findings/F-0001.json.', 'matters/m1/findings/F-0001.json ', 'matters/m1/flags.jsonl::$DATA', 'matters/m1/flags.jsonl:x', 'matters/m1./notes.md']) {
+    assert.equal(guard(p), 2, p);
+  }
+  rmSync(dir, { recursive: true });
 });
 
 test('write-guard enforces layout, the read-only catalog and append-only flags', () => {
